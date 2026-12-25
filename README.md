@@ -1,6 +1,6 @@
 # 嘉园漫游 · Jiayuan Tour
 
-**2.0.0 正式版**　[下载单文件游戏](https://github.com/limitness-rain/jiayuan-tour/raw/refs/heads/main/huangdu-dazhuan.html) · [怎样开始](#怎么玩) · [操作指南](#怎么走) · [反馈问题](https://github.com/limitness-rain/jiayuan-tour/issues)
+**2.0.0 正式版**　[下载游戏与源码](https://github.com/limitness-rain/jiayuan-tour/raw/refs/heads/main/huangdu-dazhuan-open.html) · [怎样开始](#怎么玩) · [操作指南](#怎么走) · [阅读源码](#阅读源码) · [反馈问题](https://github.com/limitness-rain/jiayuan-tour/issues)
 
 ![从济海湖畔的树影间望向图书馆，白鹅从倒影里游过](docs/v2-jihai.jpg)
 
@@ -26,7 +26,7 @@
 
 ## 怎么玩
 
-1. 下载 [huangdu-dazhuan.html](huangdu-dazhuan.html) 并保存到本地。如果浏览器展示源码，请在 GitHub 文件页点击 **Download raw file**。
+1. 下载 [huangdu-dazhuan-open.html](huangdu-dazhuan-open.html) 并保存到本地。如果浏览器展示源码，请在 GitHub 文件页点击 **Download raw file**。
 2. 用支持 WebGL 2 的现代浏览器打开。电脑可直接双击，手机请先保存文件，再用浏览器打开。无需安装依赖、注册或联网。
 3. 点「进入校园」从济海出发。按 **M** 打开地图，或按 **V** 从 74 处建筑和景观中选一处，拖动环视，点击月亮切换夜景。选「去楼下」或「去这里」即可到达。
 
@@ -80,11 +80,24 @@
 
 ![在济海东岸看落日，晚霞映在栋梁路桥下](docs/v2-sunset.jpg)
 
+## 阅读源码
+
+游戏和源码在同一个 [huangdu-dazhuan-open.html](huangdu-dazhuan-open.html) 文件里，和日常开发、试玩用的是同一份。用浏览器打开可以玩，用文本编辑器打开可以读代码。文件较大，建议下载后搜索下面的模块标记。
+
+| 想了解的内容 | 在 HTML 中搜索 |
+| --- | --- |
+| 每一帧怎样处理操作和更新画面 | `// src/game.js` |
+| 怎样用局部坐标搭出通达馆的门廊 | `// src/tongda.js` |
+| 校园里的师生怎样走动 | `// src/walkers.js` |
+| 天气和昼夜怎样变化 | `// src/weather.js` |
+
+也可以先读两个独立的小例子，了解[局部坐标变换和环境音合成](examples/README.md)。下载文件的校验值见 [SHA256SUMS](SHA256SUMS)。
+
 ## 制作和交流
 
 本项目全程使用 Codex GPT-6.3 Astra 生成。场景使用 Three.js 实时渲染，部分建筑和景观在 Blender 中建模。上面的图片都用 2.0.0 版游戏内的拍照功能拍摄。
 
-仓库提供可独立运行的单文件游戏，以及[局部坐标变换和环境音合成](examples/README.md)两份可读示例。完整开发工程和可编辑的校园地图、模型保留在本地。可用 [SHA256SUMS](SHA256SUMS) 核对下载文件。
+HTML 内嵌了运行所需的地图、模型数据和校标。首页[校标与校名组合图](https://www.tongji.edu.cn/images/logo.png)来自同济大学官网，相关权利归原权利人。Blender 工程、参考照片和开发记录未随仓库发布。
 
 **公开供阅读交流，禁止商用。** 作者原创内容未采用标准开源许可证。第三方组件各自的许可见 [Three.js](licenses/Three-LICENSE.txt) 和 [fflate](licenses/fflate-LICENSE.txt)。
 
